@@ -3,45 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Айдана 💗</title>
+<title>Качан жолугалы? 💗</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#fff0f5;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-h1{color:#d6336c;font-size:36px;padding:0 20px}
-p{color:#555;font-size:19px}
-button{border:0;border-radius:30px;padding:14px 30px;margin:8px;font-size:18px;cursor:pointer}
-.yes{background:#ff4d88;color:#fff}
-.no{background:#fff;color:#888;position:relative}
-.heart{position:fixed;top:-40px;font-size:30px;animation:fall 3s linear forwards}
-@keyframes fall{to{transform:translateY(110vh);opacity:.7}}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#5b1030,#160510 70%);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:32px;padding:42px 28px;margin:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:up 1s ease;max-width:420px;width:100%}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.big{font-size:64px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+h1{font-size:38px;margin:10px 0;background:linear-gradient(90deg,#ffb3d1,#ff4d88,#ffb3d1);-webkit-background-clip:text;color:transparent}
+p{font-size:22px;color:#ffd6e7}
+button{border:0;border-radius:50px;padding:16px 34px;margin:8px;font-size:19px;font-weight:bold;cursor:pointer}
+.yes{background:linear-gradient(135deg,#ff4d88,#ff8fab);color:#fff;box-shadow:0 10px 25px rgba(255,77,136,.5);transition:transform .3s}
+.no{background:rgba(255,255,255,.12);color:#ccc;position:relative;transition:all .25s ease}
+.float{position:fixed;bottom:-40px;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.burst{position:fixed;font-size:32px;animation:burst 1.6s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
 </style>
 </head>
 <body>
-<div id="box">
-<h1>Айдана 💗</h1>
-<p>Мени менен жолугасыңбы?</p>
-<button class="yes" onclick="yes('Бүгүн')">Бүгүн</button>
+<div class="card" id="box">
+<div class="big">💗</div>
+<h1>Айдана</h1>
+<p>Качан жолугалы?</p>
 <button class="yes" onclick="yes('Эртең')">Эртең</button>
+<button class="yes" onclick="yes('Бүгүн')">Бүгүн</button>
 <br>
-<button class="no" id="no" onclick="moveNo()">Эч качан</button>
+<button class="no" id="no">Эч качан</button>
 </div>
 <script>
+setInterval(()=>{
+ let h=document.createElement('div');
+ h.className='float';
+ h.textContent=['💗','💖','✨','🩷'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(14+Math.random()*24)+'px';
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},350);
 let n=0;
-function moveNo(){
+const noBtn=document.getElementById('no');
+function flee(e){
+ e.preventDefault();
  n++;
- const b=document.getElementById('no');
- b.style.left=(Math.random()*180-90)+'px';
- b.style.top=(Math.random()*180-90)+'px';
- if(n>4)b.textContent='Баары бир баса албайсың 😄';
+ const s=Math.max(1-n*0.15,0.1);
+ noBtn.style.transform='scale('+s+')';
+ noBtn.style.left=(Math.random()*220-110)+'px';
+ noBtn.style.top=(Math.random()*220-110)+'px';
+ document.querySelectorAll('.yes').forEach(b=>b.style.transform='scale('+(1+n*0.07)+')');
+ if(n>=7)noBtn.style.opacity='0';
 }
+noBtn.addEventListener('pointerdown',flee);
+noBtn.addEventListener('mouseover',flee);
 function yes(day){
  fetch('https://api.telegram.org/bot9290892752:AAETF_MkbrFP9qO0hBRJm960QPvDdrPIHaA/sendMessage?chat_id=5604578428&text='+encodeURIComponent('Айдана: '+day));
- document.getElementById('box').innerHTML='<h1>Билгем! '+day+' жолугабыз 💗</h1>';
- for(let i=0;i<50;i++){
+ document.getElementById('box').innerHTML='<div class="big">💗</div><h1>Билгем!</h1><p>'+day+' жолугабыз 💗</p>';
+ for(let i=0;i<60;i++){
   let h=document.createElement('div');
-  h.className='heart';
+  h.className='burst';
   h.textContent='💗';
-  h.style.left=Math.random()*100+'vw';
-  h.style.animationDelay=(Math.random()*1.5)+'s';
+  h.style.left='50vw';h.style.top='50vh';
+  h.style.setProperty('--x',(Math.random()*700-350)+'px');
+  h.style.setProperty('--y',(Math.random()*700-350)+'px');
   document.body.appendChild(h);
  }
 }
