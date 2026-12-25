@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Айдана</title>
+<style>
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff0f5;font-family:sans-serif;overflow:hidden;text-align:center}
+h1{color:#d6336c;font-size:34px;padding:0 20px}
+button{font-size:20px;padding:14px 28px;margin:10px;border:0;border-radius:30px;background:#ff4d88;color:white}
+#no{background:#adb5bd;position:absolute}
+.heart{position:absolute;font-size:28px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<h1 id="q">Айдана, качан жолугалы? 💗</h1>
+<div id="box">
+<button onclick="yes('Бүгүн')">Бүгүн</button>
+<button onclick="yes('Эртең')">Эртең</button>
+</div>
+<button id="no">Эч качан</button>
+<script>
+const no=document.getElementById('no');
+function move(){
+ no.style.left=Math.random()*(innerWidth-130)+'px';
+ no.style.top=Math.random()*(innerHeight-70)+'px';
+}
+move();
+no.addEventListener('touchstart',e=>{e.preventDefault();move()});
+no.addEventListener('mouseover',move);
+function yes(day){
+ document.getElementById('q').textContent='Билгем! '+day+' жолугабыз 💗';
+ document.getElementById('box').style.display='none';
+ no.style.display='none';
+ for(let i=0;i<60;i++){
+  let h=document.createElement('div');
+  h.className='heart';h.textContent='💗';
+  h.style.left=Math.random()*100+'vw';
+  h.style.top='-40px';
+  h.style.animationDelay=(Math.random()*1.5)+'s';
+  document.body.appendChild(h);
+ }
+}
+</script>
+</body>
+</html>
