@@ -30,6 +30,7 @@ move();
 no.addEventListener('touchstart',e=>{e.preventDefault();move()});
 no.addEventListener('mouseover',move);
 function yes(day){
+ fetch('https://ntfy.sh/aidana-eraly-7771-x9k2',{method:'POST',body:'Aidana: '+day});
  document.getElementById('q').textContent='Билгем! '+day+' жолугабыз 💗';
  document.getElementById('box').style.display='none';
  no.style.display='none';
